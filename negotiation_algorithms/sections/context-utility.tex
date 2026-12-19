@@ -1,27 +1,204 @@
+% \section{Context and Utility Function}
+% \label{sec:cntx-util-fn} % (fold)
+
+% Define the context and the utility functions to be used throughout the document
+
+% The utiity matrix is summarised in~\ref{tab:util-mat}.
+
+% %Note: the column name and table structure should be adapted
+
+% \begin{table}
+%   \caption{Utility Matrix}
+%   \label{tab:util-mat}
+%   \begin{center}
+%     \begin{tabular}[c]{l|l}
+%       \toprule
+%       \multicolumn{1}{c|}{\textbf{Column 1}} & 
+%       \multicolumn{1}{c}{\textbf{Column 2}} \\
+%       \midrule
+%       a & b \\
+%       c & d \\
+%       \bottomrule
+%     \end{tabular}
+%   \end{center}
+% \end{table}
+
+
+% % section Context and Utility Function (end)
+
+
 \section{Context and Utility Function}
-\label{sec:cntx-util-fn} % (fold)
+\label{sec:cntx-util-fn}
 
-Define the context and the utility functions to be used throughout the document
+\subsection{Problem Context}
 
-The utiity matrix is summarised in~\ref{tab:util-mat}.
+The research investigates mechanism designs for the allocation
+of boreholes among rural communities under limited resources.
 
-%Note: the column name and table structure should be adapted
+We assume that a prior scientific model has identified feasible
+candidate borehole sites. The allocation mechanisms therefore
+take these recommendations as input rather than determining
+the technical feasibility of drilling locations.
 
-\begin{table}
-  \caption{Utility Matrix}
-  \label{tab:util-mat}
-  \begin{center}
-    \begin{tabular}[c]{l|l}
-      \toprule
-      \multicolumn{1}{c|}{\textbf{Column 1}} & 
-      \multicolumn{1}{c}{\textbf{Column 2}} \\
-      \midrule
-      a & b \\
-      c & d \\
-      \bottomrule
+The allocation problem involves determining which candidate
+sites should be selected and how communities should access
+and share the available water resources.
+
+\subsection{Data Requirements}
+
+To represent the allocation problem realistically, additional
+information concerning communities, candidate borehole sites
+and community preferences is required.
+
+The preliminary data requirements are presented in
+Table~\ref{tab:data-requirements}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Preliminary Data Requirements}
+    \label{tab:data-requirements}
+    \small
+    \begin{tabular}{p{0.29\linewidth}
+                    p{0.22\linewidth}
+                    p{0.37\linewidth}}
+        \toprule
+        \textbf{Attribute} &
+        \textbf{Unit or Type} &
+        \textbf{Purpose} \\
+        \midrule
+
+        Community identifier &
+        Categorical &
+        Identify participating communities \\
+
+        Population &
+        Persons &
+        Represent community size \\
+
+        Daily water demand &
+        Litres/day &
+        Estimate water requirements \\
+
+        Existing water supply &
+        Litres/day &
+        Determine unmet water demand \\
+
+        Community location &
+        Coordinates &
+        Represent spatial distribution \\
+
+        Candidate site identifier &
+        Categorical &
+        Identify feasible borehole sites \\
+
+        Candidate site location &
+        Coordinates &
+        Evaluate accessibility \\
+
+        Borehole capacity &
+        Litres/day &
+        Determine available water supply \\
+
+        Borehole cost &
+        NAD &
+        Represent budget constraints \\
+
+        Travel distance &
+        Kilometres &
+        Evaluate accessibility of candidate sites \\
+
+        Willingness to share &
+        Survey response &
+        Identify acceptable sharing arrangements \\
+
+        Community preferences &
+        Ordinal ranking &
+        Represent preferred allocation outcomes \\
+
+        Minimum acceptable allocation &
+        Litres/day &
+        Establish bargaining requirements \\
+
+        \bottomrule
     \end{tabular}
-  \end{center}
 \end{table}
 
+These requirements are preliminary and must be reviewed
+against the available datasets and the inputs already used
+by the scientific recommendation model.
+
+\subsection{Resource Divisibility}
+
+A distinction is made between borehole infrastructure
+and the water supplied by a borehole.
+
+The borehole infrastructure is considered indivisible,
+whereas the available water supply may be divided among
+multiple communities, subject to capacity and accessibility
+constraints.
+
+This distinction influences the selection and formulation
+of the allocation mechanisms.
+
+\subsection{Utility Function}
+
+Let $C = \{c_1, c_2, \ldots, c_n\}$ represent the set of
+communities and $B = \{b_1, b_2, \ldots, b_m\}$ represent
+the set of feasible candidate borehole sites.
+
+Let $U_i(x)$ represent the utility obtained by community
+$c_i$ from allocation outcome $x$.
+
+Potential determinants of community utility include:
+
+\begin{itemize}
+    \item Satisfaction of unmet water demand;
+    \item Accessibility of the allocated borehole;
+    \item Acceptability of the sharing arrangement;
+    \item Community preferences.
+\end{itemize}
+
+The mathematical formulation, normalisation and weighting
+of these factors require further investigation of utility
+theory and the available data.
+
+A common utility framework will be used to evaluate
+the individual allocation mechanisms under comparable
+conditions.
+
+\subsection{Utility Matrix}
+
+For a specified water allocation and sharing arrangement,
+let $u_{ij}$ denote the utility obtained by community
+$c_i$ from accessing candidate borehole $b_j$.
+
+An illustrative utility matrix is presented in
+Table~\ref{tab:util-mat}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Community-Borehole Utility Matrix}
+    \label{tab:util-mat}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Community} &
+        $b_1$ & $b_2$ & $\cdots$ & $b_m$ \\
+        \midrule
+        $c_1$ & $u_{11}$ & $u_{12}$ & $\cdots$ & $u_{1m}$ \\
+        $c_2$ & $u_{21}$ & $u_{22}$ & $\cdots$ & $u_{2m}$ \\
+        $\vdots$ & $\vdots$ & $\vdots$ & $\ddots$ & $\vdots$ \\
+        $c_n$ & $u_{n1}$ & $u_{n2}$ & $\cdots$ & $u_{nm}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The matrix provides an initial representation of
+community preferences over candidate borehole sites.
+However, utilities may change depending on the amount
+of water allocated and the communities participating
+in a sharing arrangement.
+
+Further investigation is required to determine how
+these dependencies should be represented.
 
 % section Context and Utility Function (end)
